@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { LuMenu, LuX, LuCodeXml, LuLogOut } from "react-icons/lu";
 import { Link, NavLink, useNavigate } from "react-router";
+import { useAppContext } from "../../context/AppContext";
 
 
 
 const Menu = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [usuarioLogueado, setUsuarioLogueado] = useState(true)
+  const {usuarioLogueado, setUsuarioLogueado} = useAppContext()
   const navegacion = useNavigate();
   const navLinkStyles = ({ isActive }: { isActive: boolean }) =>
     `block py-2 px-3 transition-colors duration-200 md:p-0 ${isActive
