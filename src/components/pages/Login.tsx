@@ -1,7 +1,10 @@
 import { useForm } from "react-hook-form";
 import Swal from "sweetalert2";
 
-
+interface LoginForm {
+  email: string,
+  password: string
+}
 
 const Login = () => {
 
@@ -9,15 +12,13 @@ const Login = () => {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm();
+  } = useForm<LoginForm>();
 
 
-  const onSubmit = (data) => {
+  const onSubmit = (data: LoginForm) => {
     console.log(data);
     //1- si los datos del formulario son correctos y coinciden con las credenciales del admin loguear al usuario
-      if (
-      true
-    ) {
+      if (data.email === import.meta.env.VITE_EMAIL && data.password === import.meta.env.VITE_PASSWORD ) {
      
       Swal.fire({
         title: "Bienvenido Administrador",
