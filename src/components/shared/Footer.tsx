@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -17,11 +18,11 @@ const Footer = () => {
           </p>
           
           <div className="flex gap-4 mt-2 text-xs text-zinc-500 uppercase tracking-tighter">
-            <a  className="hover:text-blue-500 cursor-pointer transition-colors">Privacidad</a>
+            <Link to={'/error'} className="hover:text-blue-500 cursor-pointer transition-colors">Privacidad</Link>
             <span>•</span>
-            <abbr  className="hover:text-blue-500 cursor-pointer transition-colors">Términos</abbr>
+            <Link to={'/error'}  className="hover:text-blue-500 cursor-pointer transition-colors">Términos</Link>
             <span>•</span>
-            <a  className="hover:text-blue-500 cursor-pointer transition-colors">Contacto</a>
+            <Link to={'/error'}  className="hover:text-blue-500 cursor-pointer transition-colors">Contacto</Link>
           </div>
         </div>
       </div>
