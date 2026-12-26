@@ -1,4 +1,5 @@
 import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router";
 import Swal from "sweetalert2";
 
 interface LoginForm {
@@ -13,6 +14,7 @@ const Login = () => {
     handleSubmit,
     formState: { errors },
   } = useForm<LoginForm>();
+  const navegacion = useNavigate();
 
 
   const onSubmit = (data: LoginForm) => {
@@ -29,7 +31,7 @@ const Login = () => {
         confirmButtonColor: "#3b82f6",
       });
       //redirecciono al admin
-
+      navegacion('/administrador')
     } else {
       Swal.fire({
         title: "Ocurrió un error",
