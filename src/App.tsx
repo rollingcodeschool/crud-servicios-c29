@@ -7,7 +7,7 @@ import DetalleServicio from './components/pages/DetalleServicio';
 import Login from './components/pages/Login';
 import FormularioServicio from './components/pages/FormularioServicio';
 import Error404 from './components/pages/Error404';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AppContext } from './context/AppContext';
 
 
@@ -16,6 +16,9 @@ function App() {
   const [usuarioLogueado, setUsuarioLogueado] = useState(usuarioSessionStorage)
 
   //guardar en el session storage el usuario loguado
+  useEffect(()=>{
+    sessionStorage.setItem('usuarioKey', JSON.stringify(usuarioLogueado))
+  },[usuarioLogueado])
 
   return (
     <AppContext.Provider

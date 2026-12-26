@@ -1,6 +1,7 @@
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router";
 import Swal from "sweetalert2";
+import { useAppContext } from "../../context/AppContext";
 
 interface LoginForm {
   email: string,
@@ -15,13 +16,15 @@ const Login = () => {
     formState: { errors },
   } = useForm<LoginForm>();
   const navegacion = useNavigate();
+  //traer elementos del contexto
+  const {setUsuarioLogueado} = useAppContext()
 
 
   const onSubmit = (data: LoginForm) => {
     console.log(data);
     //1- si los datos del formulario son correctos y coinciden con las credenciales del admin loguear al usuario
       if (data.email === import.meta.env.VITE_EMAIL && data.password === import.meta.env.VITE_PASSWORD ) {
-     
+      setUsuarioLogueado(true)
       Swal.fire({
         title: "Bienvenido Administrador",
         text: "Ingresando al sistema",
