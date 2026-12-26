@@ -15,17 +15,25 @@ import ProtectorRutas from './components/routes/ProtectorRutas';
 function App() {
   const usuarioSessionStorage = JSON.parse(sessionStorage.getItem('usuarioKey') || "false")
   const [usuarioLogueado, setUsuarioLogueado] = useState(usuarioSessionStorage)
+  const serviciosLocalStorage = JSON.parse(localStorage.getItem('serviciosKey') || "[]")
+  const [servicios, setServicios] = useState(serviciosLocalStorage)
 
   //guardar en el session storage el usuario loguado
   useEffect(() => {
     sessionStorage.setItem('usuarioKey', JSON.stringify(usuarioLogueado))
   }, [usuarioLogueado])
 
+  useEffect(() => {
+    localStorage.setItem('serviciosKey', JSON.stringify(servicios))
+  }, [servicios])
+
   return (
     <AppContext.Provider
       value={{
         usuarioLogueado,
-        setUsuarioLogueado
+        setUsuarioLogueado,
+        servicios,
+        setServicios
       }}
     >
 

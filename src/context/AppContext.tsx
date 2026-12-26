@@ -1,9 +1,12 @@
 import { createContext, useContext } from "react";
+import type { Servicio } from "../interfaces/servicios";
 
 //especificar el type de lo que guardo en el contexto
 export interface AppContextType{
     usuarioLogueado: boolean
     setUsuarioLogueado: React.Dispatch<React.SetStateAction<boolean>>
+    servicios: Servicio[] 
+    setServicios: React.Dispatch<React.SetStateAction<Servicio[]>>
 }
 
 export const AppContext = createContext<AppContextType | undefined >(undefined);
