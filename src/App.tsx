@@ -7,9 +7,24 @@ import DetalleServicio from './components/pages/DetalleServicio';
 import Login from './components/pages/Login';
 import FormularioServicio from './components/pages/FormularioServicio';
 import Error404 from './components/pages/Error404';
+import { useState } from 'react';
+import { AppContext } from './context/AppContext';
+
+
 function App() {
+  const usuarioSessionStorage = JSON.parse( sessionStorage.getItem('usuarioKey') || "false" )
+  const [usuarioLogueado, setUsuarioLogueado] = useState(usuarioSessionStorage)
+
+  //guardar en el session storage el usuario loguado
 
   return (
+    <AppContext.Provider
+    value={{
+      usuarioLogueado,
+      setUsuarioLogueado
+    }}
+    >
+
     <BrowserRouter>
 
         <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col">
@@ -30,6 +45,8 @@ function App() {
         </div>
 
     </BrowserRouter>
+
+    </AppContext.Provider>
   )
 }
 
